@@ -63,7 +63,7 @@ function renderMessages() {
       ${showDelete ? `<button data-action="delete" data-id="${escapeHtml(message.id)}" type="button">削除</button>` : ''}
     </div>`;
     return `<article class="message ${isSelf ? 'self' : ''}" data-message-id="${escapeHtml(message.id)}" tabindex="0" aria-label="${escapeHtml(message.sender)}のメッセージ。タップして操作">
-      <div class="message-header"><span class="message-author">${escapeHtml(message.sender)}</span><span>${new Date(message.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span></div>
+      <div class="message-header">${isSelf ? '' : `<span class="message-author">${escapeHtml(message.sender)}</span>`}<span>${new Date(message.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span></div>
       ${reply}<div class="message-content">${escapeHtml(message.text || '')}${media}</div>${actions}
     </article>`;
   }).join('');
